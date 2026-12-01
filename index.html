@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedah Basa Jawa Kelas IV — Kisi-Kisi, Latihan & Tutor ASAS</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter & Noto Sans Javanese agar Aksara Jawa tampil jelas dan rapi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Javanese:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Kelas khusus untuk merender Aksara Jawa & Pasangan dengan jelas */
+        .aksara-jawa {
+            font-family: 'Noto Sans Javanese', 'Inter', sans-serif;
+            line-height: 2.1;
+            letter-spacing: 0.03em;
+        }
+        /* Animasi halus saat berpindah soal atau membuka langkah tutorial */
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Sembunyikan scrollbar horizontal pada tab kategori di layar HP */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER ULTRA-MINIMALIS (1 BARIS BERSIH) -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600 shrink-0"></span>
+                <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Bedah Basa Jawa Kelas IV</h1>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs font-medium text-slate-400">Paham <strong id="progress-count" class="text-slate-700">0</strong>/40</span>
+                <button id="btn-ringkasan" class="text-xs font-semibold text-amber-700 hover:text-amber-900 transition">
+                    Ringkasan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA: 1 KOLOM FOKUS DI TENGAH -->
+    <main class="max-w-2xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 flex flex-col gap-4">
+
+        <!-- TAB FILTER RINGKAS & PEMILIH NOMOR -->
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" id="category-tabs">
+                <button data-cat="ALL" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-slate-900 text-white">
+                    Semua
+                </button>
+                <button data-cat="PG" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Pilihan Ganda
+                </button>
+                <button data-cat="ISIAN" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Isian
+                </button>
+                <button data-cat="URAIAN" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60">
+                    Uraian
+                </button>
+            </div>
+
+            <!-- Dropdown lompat nomor -->
+            <select id="jump-select" aria-label="Pilih Nomor Soal"
+                class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer shrink-0">
+            </select>
+        </div>
+
+        <!-- KARTU TUNGGAL 1 SOAL AKTIF -->
+        <section id="active-question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <!-- Konten 1 soal aktif dirender oleh JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- MODAL RINGKASAN MATERI INTI BASA JAWA KELAS IV -->
+    <div id="modal-ringkasan" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden fade-in">
+            <div class="bg-amber-600 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xl">📜</span>
+                    <h2 class="text-base sm:text-lg font-bold">Ringkasan Materi Inti Basa Jawa Kelas IV</h2>
+                </div>
+                <button id="close-ringkasan" class="p-1.5 rounded-xl hover:bg-white/20 transition" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 mb-1.5">1. Cerita Rakyat &amp; Nyritakake Cerita</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Cerita Rakyat</strong> yaiku crita kang ngrembaka ing masyarakat kanthi cara turun-temurun (lesan) lan ora diweruhi sapa pangriptane (anonim).</li>
+                        <li><strong>Jinise Cerita Rakyat:</strong> <em>Legenda</em> (asal-usul papan, tuladha: Rawa Pening, Candi Prambanan), <em>Fabel</em> (paraga kewan, tuladha: Kancil lan Baya), <em>Mite</em> (crita dewa/gaib), lan <em>Sage</em> (crita kepahlawanan/sejarah).</li>
+                        <li><strong>Struktur Cerita:</strong> Pambuka (orientasi) → Isi/Pasulayan (komplikasi) → Panutup (resolusi).</li>
+                        <li><strong>Nalika Nyritakake:</strong> Gunakake swara cetha (lafal), seru-lirihe pas (volume), lan munggah-mudhune swara cocok karo swasana crita (intonasi).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <h3 class="font-bold text-emerald-900 mb-1.5">2. Tembang Macapat Gambuh</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Tembang Gambuh</strong> kalebu salah sawijining karya sastra Jawa awujud <strong>Tembang Macapat</strong>.</li>
+                        <li><strong>Watak:</strong> Grapyak, sumanak, rumaket (cocok kanggo menehi pitutur utawa piwulang marang wong sing wis kulina/raket).</li>
+                        <li><strong>Paugeran Tembang Gambuh:</strong>
+                            <br>• <strong>Guru Gatra</strong> (cacahing larik sapada): <strong>5 gatra</strong>.
+                            <br>• <strong>Guru Wilangan</strong> (cacahing wanda sagatra): <strong>7, 10, 12, 8, 8</strong>.
+                            <br>• <strong>Guru Lagu</strong> (tibaning swara vokal pungkasan): <strong>u, u, i, u, o</strong>.
+                        </li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
+                    <h3 class="font-bold text-blue-900 mb-1.5">3. Geguritan (Puisi Jawa Gagrag Anyar)</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Geguritan</strong> yaiku puisi basa Jawa modheren kang ora kaiket guru gatra, guru wilangan, lan guru lagu, nanging ngutamakake kaendahan tembung lan isi.</li>
+                        <li><strong>Topik/Tema:</strong> Bisa ngenani kaendahan alam, katresnan marang wong tuwa/guru, sekolah, pitutur becik, utawa kekancan.</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
+                    <h3 class="font-bold text-purple-900 mb-2">4. Aksara Jawa (Legena) &amp; Pasangan (20 Aksara)</h3>
+                    <p class="text-xs text-slate-600 mb-2">Fungsi <strong>Pasangan</strong> yaiku kanggo mateni (ngilangake swara vokal 'a') aksara Jawa ing ngarepe. Cacahe ana <strong>20</strong>.</p>
+                    <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦲ / ꧀ꦲ</div><div class="text-[10px] text-slate-500">ha</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦤ / ꧀ꦤ</div><div class="text-[10px] text-slate-500">na</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦕ / ꧀ꦕ</div><div class="text-[10px] text-slate-500">ca</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦫ / ꧀ꦫ</div><div class="text-[10px] text-slate-500">ra</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦏ / ꧀ꦏ</div><div class="text-[10px] text-slate-500">ka</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦢ / ꧀ꦢ</div><div class="text-[10px] text-slate-500">da</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦠ / ꧀ꦠ</div><div class="text-[10px] text-slate-500">ta</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦱ / ꧀ꦱ</div><div class="text-[10px] text-slate-500">sa</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦮ / ꧀ꦮ</div><div class="text-[10px] text-slate-500">wa</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦭ / ꧀ꦭ</div><div class="text-[10px] text-slate-500">la</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦥ / ꧀ꦥ</div><div class="text-[10px] text-slate-500">pa</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦝ / ꧀ꦝ</div><div class="text-[10px] text-slate-500">dha</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦗ / ꧀ꦗ</div><div class="text-[10px] text-slate-500">ja</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦪ / ꧀ꦪ</div><div class="text-[10px] text-slate-500">ya</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦚ / ꧀ꦚ</div><div class="text-[10px] text-slate-500">nya</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦩ / ꧀ꦩ</div><div class="text-[10px] text-slate-500">ma</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦒ / ꧀ꦒ</div><div class="text-[10px] text-slate-500">ga</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦧ / ꧀ꦧ</div><div class="text-[10px] text-slate-500">ba</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦛ / ꧀ꦛ</div><div class="text-[10px] text-slate-500">tha</div></div>
+                        <div class="bg-white rounded-lg p-1.5 border border-purple-100"><div class="aksara-jawa text-base text-slate-900">ꦔ / ꧀ꦔ</div><div class="text-[10px] text-slate-500">nga</div></div>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2"><strong>Pasangan ing sisih tengen (3):</strong> ha (꧀ꦲ), sa (꧀ꦱ), pa (꧀ꦥ). Liyane mapan ing ngisore aksara.</p>
+                </div>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="close-ringkasan-btn" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition">Mengerti, Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Tersimpan!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATA LENGKAP 40 SOAL & KISI-KISI ASAS BASA JAWA KELAS IV (2026/2027)
+        // =========================================================================
+        const QUESTIONS_DATA = [
+            // --- PILIHAN GANDA (1 - 25) ---
+            {
+                id: 1,
+                type: "PG",
+                materi: "Cerita Rakyat",
+                level: "C1",
+                indikator: "Disajikan kalimat, murid dapat menentukan pengertian cerita rakyat.",
+                strategi: "Ingat ciri utama cerita rakyat: berkembang secara turun-temurun dari mulut ke mulut di masyarakat dan tidak diketahui siapa pengarangnya (anonim).",
+                question: "Crita kang ngrembaka ing masyarakat kanthi cara turun-temurun lan ora diweruhi sapa pangriptane diarani ....",
+                options: {
+                    a: "cerita rakyat",
+                    b: "pawarta padinan",
+                    c: "geguritan anyar",
+                    d: "iklan layanan"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Perhatikan kata kunci pada soal: 'ngrembaka ing masyarakat' (berkembang di masyarakat), 'turun-temurun', dan 'ora diweruhi sapa pangriptane' (anonim).",
+                    "Pawarta adalah berita, geguritan adalah puisi Jawa, dan iklan adalah pengumuman promosi.",
+                    "Jadi pengertian tersebut merujuk pada a. cerita rakyat."
+                ]
+            },
+            {
+                id: 2,
+                type: "PG",
+                materi: "Cerita Rakyat",
+                level: "C2",
+                indikator: "Disajikan bacaan, murid dapat menentukan judul/tema dalam cerita rakyat.",
+                strategi: "Baca tokoh utama dan benda khas dalam kutipan cerita (Mbok Srini, timun emas, Buta Ijo) untuk langsung mengenali judulnya.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Wacanen pethilan crita ing ngisor iki!</p>
+                        <p>Ing jaman biyen, ana randha aran Mbok Srini kang kepengin banget duwe anak. Dheweke banjur entuk wiji timun saka Buta Ijo. Sawise ditandur, thukul timun gedhe warna kuning kaya emas. Nalika disigar, ing njerone ana bayi wadon kang ayu banget.</p>
+                    </div>
+                `,
+                question: "Irah-irahan (judul) cerita rakyat kang trep karo pethilan wacan ing dhuwur yaiku ....",
+                options: {
+                    a: "Rawa Pening",
+                    b: "Timun Mas",
+                    c: "Keong Mas",
+                    d: "Jaka Tarub"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Cari kata kunci dalam bacaan: 'Mbok Srini', 'Buta Ijo', dan 'timun gedhe warna kuning kaya emas'.",
+                    "Cerita rakyat Jawa Tengah tentang bayi perempuan yang keluar dari buah timun berwarna emas adalah Timun Mas.",
+                    "Jadi irah-irahan (judul) yang tepat adalah b. Timun Mas."
+                ]
+            },
+            {
+                id: 3,
+                type: "PG",
+                materi: "Cerita Rakyat",
+                level: "C2",
+                indikator: "Disajikan bacaan, murid dapat menentukan isi cerita rakyat.",
+                strategi: "Cocokkan langsung pertanyaan dengan kalimat fakta yang tertulis pada bacaan, jangan mengarang di luar teks.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Wacanen pethilan crita ing ngisor iki!</p>
+                        <p>Baru Klinthing teka ing desa Pathok kanthi wujud bocah cilik kang awake kebak koreng. Dheweke njaluk pangan marang warga, nanging warga desa malah ngusir lan ngece. Mung ana siji randha tuwa aran Mbok Rondho kang gelem menehi mangan lan nulungi Baru Klinthing.</p>
+                    </div>
+                `,
+                question: "Isi kang trep karo pethilan cerita rakyat ing dhuwur yaiku ....",
+                options: {
+                    a: "kabeh warga desa Pathok seneng banget nulungi Baru Klinthing",
+                    b: "Baru Klinthing ditulungi lan diwenehi mangan dening Mbok Rondho",
+                    c: "Mbok Rondho melu ngusir Baru Klinthing saka desa",
+                    d: "Baru Klinthing teka menyang desa nggawa bandha emas"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Baca kalimat terakhir bacaan: 'Mung ana siji randha tuwa aran Mbok Rondho kang gelem menehi mangan lan nulungi Baru Klinthing.'",
+                    "Opsi a dan c bertentangan dengan isi teks, sedangkan opsi d tidak disebutkan.",
+                    "Maka isi cerita yang paling tepat adalah b."
+                ]
+            },
+            {
+                id: 4,
+                type: "PG",
+                materi: "Cerita Rakyat",
+                level: "C2",
+                indikator: "Disajikan bacaan, murid dapat menentukan akhir cerita dari cerita rakyat.",
+                strategi: "Fokus pada kalimat bagian paling akhir dari paragraf bacaan untuk mengetahui penyelesaian (pungkasane crita).",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Wacanen pethilan crita ing ngisor iki!</p>
+                        <p>Nalika dioyak Buta Ijo, Timun Mas nyebarake trasi kang dadi buntelan pungkasan saka Mbok Srini. Sanalika trasi mau malih dadi segara lendhut kang umob. Buta Ijo kepleset banjur klelep ing lendhut, dene Timun Mas bisa slamet lan urip tentrem maneh karo ibune.</p>
+                    </div>
+                `,
+                question: "Pungkasane (akhir) cerita ing dhuwur yaiku ....",
+                options: {
+                    a: "Timun Mas dicekel lan digawa menyang alas dening Buta Ijo",
+                    b: "Buta Ijo klelep ing segara lendhut, lan Timun Mas slamet urip tentrem karo ibune",
+                    c: "Mbok Srini lunga ninggalake desa menyang kraton",
+                    d: "Buta Ijo dadi kanca rakete Timun Mas"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Perhatikan kalimat paling akhir bacaan: 'Buta Ijo kepleset banjur klelep ing lendhut, dene Timun Mas bisa slamet lan urip tentrem maneh karo ibune.'",
+                    "Cocokkan kalimat tersebut dengan keempat pilihan jawaban.",
+                    "Pilihan yang paling sesuai adalah b."
+                ]
+            },
+            {
+                id: 5,
+                type: "PG",
+                materi: "Cerita Rakyat",
+                level: "C2",
+                indikator: "Murid dapat mengidentifikasi contoh cerita rakyat Jawa.",
+                strategi: "Kenali asal daerah cerita rakyat: Rawa Pening, Timun Mas, Roro Jonggrang, Keong Mas berasal dari Jawa; Malin Kundang dari Sumatra Barat; Sangkuriang dari Sunda/Jawa Barat.",
+                question: "Ing ngisor iki kang kalebu tuladha cerita rakyat saka tlatah Jawa Tengah yaiku ....",
+                options: {
+                    a: "Malin Kundang",
+                    b: "Asal-Usul Danau Toba",
+                    c: "Rawa Pening",
+                    d: "Si Pitung"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Cek asal daerah masing-masing: Malin Kundang (Sumatra Barat), Danau Toba (Sumatra Utara), Si Pitung (Betawi/Jakarta).",
+                    "Rawa Pening adalah legenda terkenal dari Kabupaten Semarang, Jawa Tengah.",
+                    "Jadi jawaban yang tepat adalah c. Rawa Pening."
+                ]
+            },
+            {
+                id: 6,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C1",
+                indikator: "Murid dapat menentukan pengertian tembang Gambuh.",
+                strategi: "Tembang Gambuh termasuk tembang Macapat yang artinya 'jumbuh/cocok/kulina' (akrab) dan terikat aturan guru gatra, guru wilangan, serta guru lagu.",
+                question: "Tembang Gambuh yaiku salah sawijining tembang Macapat kang kaiket paugeran guru gatra, guru wilangan, lan guru lagu, sarta nduweni teges ....",
+                options: {
+                    a: "jumbuh, cocok, utawa wis kulina (rumaket)",
+                    b: "sedhih banget lan kelangan wong tuwa",
+                    c: "perang gedhe ing tengah alas",
+                    d: "crita lucu tanpa aturan larik"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat makna kata 'gambuh' dalam bahasa Jawa: berasal dari kata 'jumbuh' atau 'tambuh' yang berarti cocok, selaras, atau sudah akrab (kulina).",
+                    "Karena sudah akrab, tembang ini cocok untuk menyampaikan nasihat secara bersahabat.",
+                    "Jadi jawaban yang tepat adalah a."
+                ]
+            },
+            {
+                id: 7,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C2",
+                indikator: "Murid dapat menentukan watak tembang Gambuh.",
+                strategi: "Hafalkan pasangan khas watak Tembang Gambuh: grapyak (ramah), sumanak (akrab/kekeluargaan), lan rumaket.",
+                question: "Watake tembang Macapat Gambuh yaiku ....",
+                options: {
+                    a: "galak lan nesu-nesu",
+                    b: "grapyak, sumanak, lan rumaket",
+                    c: "sedhih lan nelangsa banget",
+                    d: "lucu lan sembrana"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Ingat watak beberapa tembang: Durma (galak/nesu), Maskumambang (sedhih/nelangsa), Pocung (lucu/sembrana).",
+                    "Tembang Gambuh berwatak ramah dan akrab, dalam bahasa Jawa disebut 'grapyak, sumanak, lan rumaket'.",
+                    "Jadi jawabannya adalah b."
+                ]
+            },
+            {
+                id: 8,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C1",
+                indikator: "Disajikan tembang Gambuh, murid dapat menentukan guru wilangan tembang Gambuh.",
+                strategi: "Hitung jumlah suku kata (wanda) pada setiap baris tembang Gambuh di atas! Rumus patennya selalu: 7, 10, 12, 8, 8.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed font-medium">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Tembang Gambuh</p>
+                        <p>Se-kar gam-buh ping ca-tur,</p>
+                        <p>Kang ci-na-tur po-lah kang ka-lan-tur,</p>
+                        <p>Tan-pa tu-tur ka-tu-la-tu-la ka-ta-li,</p>
+                        <p>Ka-da-lu-war-sa ka-tu-tuh,</p>
+                        <p>Ka-pa-tuh pan da-di a-won.</p>
+                    </div>
+                `,
+                question: "Guru wilangan tembang Gambuh ing dhuwur yaiku ....",
+                options: {
+                    a: "12, 6, 8, 12",
+                    b: "7, 10, 12, 8, 8",
+                    c: "8, 8, 8, 8, 8",
+                    d: "10, 10, 8, 7, 9"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Guru wilangan adalah jumlah suku kata (wanda) pada setiap baris (gatra).",
+                    "Hitung baris per baris: (1) Se-kar gam-buh ping ca-tur = 7; (2) Kang ci-na-tur po-lah kang ka-lan-tur = 10; (3) Tan-pa tu-tur ka-tu-la-tu-la ka-ta-li = 12; (4) Ka-da-lu-war-sa ka-tu-tuh = 8; (5) Ka-pa-tuh pan da-di a-won = 8.",
+                    "Maka guru wilangan tembang Gambuh adalah b. 7, 10, 12, 8, 8."
+                ]
+            },
+            {
+                id: 9,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C2",
+                indikator: "Disajikan tembang Gambuh, murid dapat menentukan guru lagu tembang Gambuh.",
+                strategi: "Lihat huruf vokal (a, i, u, e, o) paling belakang di setiap akhir baris (gatra). Untuk Gambuh selalu: u, u, i, u, o.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed font-medium">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Tembang Gambuh</p>
+                        <p>Sekar gambuh ping cat<strong>u</strong>r,</p>
+                        <p>Kang cinatur polah kang kalant<strong>u</strong>r,</p>
+                        <p>Tanpa tutur katula-tula katal<strong>i</strong>,</p>
+                        <p>Kadaluwarsa katut<strong>u</strong>h,</p>
+                        <p>Kapatuh pan dadi aw<strong>o</strong>n.</p>
+                    </div>
+                `,
+                question: "Guru lagu (tibaning swara ing pungkasane gatra) tembang Gambuh ing dhuwur yaiku ....",
+                options: {
+                    a: "u, a, i, a",
+                    b: "u, u, i, u, o",
+                    c: "a, i, u, e, o",
+                    d: "i, u, a, o, u"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Guru lagu adalah bunyi vokal terakhir di tiap baris (bukan konsonannya).",
+                    "Cek akhir tiap baris: cat(u)r → u, kalant(u)r → u, katal(i) → i, katut(u)h → u, aw(o)n → o.",
+                    "Jadi guru lagu tembang Gambuh adalah b. u, u, i, u, o."
+                ]
+            },
+            {
+                id: 10,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C3",
+                indikator: "Murid dapat mengidentifikasi fungsi tembang Gambuh.",
+                strategi: "Karena wataknya ramah dan akrab (grapyak/sumanak), fungsi utama tembang Gambuh adalah untuk memberi nasihat atau ajaran budi pekerti (pitutur luhur).",
+                question: "Fungsi utawa pigunane tembang Gambuh ing panguripan masyarakat Jawa yaiku kanggo ....",
+                options: {
+                    a: "menehi pitutur luhur lan piwulang becik kanthi cara kang rumaket",
+                    b: "ngajak warga padha tukaran lan gelut",
+                    c: "ngumumake rega barang ing pasar",
+                    d: "nyritakake rasa nesu nalika perang"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Hubungkan watak tembang Gambuh (grapyak, sumanak, rumaket) dengan kegunaannya.",
+                    "Tembang Gambuh dalam Serat Wulangreh karya Pakubuwana IV banyak dipakai untuk memberi nasihat (pitutur luhur) tentang sopan santun dan perilaku baik.",
+                    "Maka jawaban yang tepat adalah a."
+                ]
+            },
+            {
+                id: 11,
+                type: "PG",
+                materi: "Tembang Gambuh",
+                level: "C1",
+                indikator: "Murid dapat mengidentifikasi sebagai karya sastra Jawa.",
+                strategi: "Tembang Gambuh, Pocung, Kinanthi, Pangkur, lan Sinom kalebu kelompok karya sastra Jawa awujud Tembang Macapat.",
+                question: "Tembang Gambuh kalebu salah sawijining karya sastra Jawa tradisional kang awujud ....",
+                options: {
+                    a: "cerkak",
+                    b: "tembang Macapat",
+                    c: "novel modheren",
+                    d: "pawarta koran"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Ingat 11 jenis tembang Macapat (Maskumambang, Mijil, Sinom, Kinanthi, Asmaradana, Gambuh, Dhandhanggula, Durma, Pangkur, Megatruh, Pocung).",
+                    "Tembang Gambuh adalah salah satu dari 11 tembang Macapat tersebut.",
+                    "Jadi jawabannya adalah b. tembang Macapat."
+                ]
+            },
+            {
+                id: 12,
+                type: "PG",
+                materi: "Geguritan",
+                level: "C1",
+                indikator: "Disajikan teks geguritan, murid dapat menentukan isi geguritan dengan benar.",
+                strategi: "Baca judul dan keseluruhan bait geguritan, lalu tangkap hal utama yang sedang diceritakan penyair.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Geguritan: Guruku</p>
+                        <p class="italic">Esuk-esuk wis rawuh ing sekolahan,<br>
+                        Kanthi eseman kang endah lan sabar,<br>
+                        Mulang ngelmu tanpa kesel lan sambat,<br>
+                        Supaya murid dadi bocah kang pinter lan bekti.</p>
+                    </div>
+                `,
+                question: "Isi geguritan kanthi irah-irahan 'Guruku' ing dhuwur yaiku nyritakake babagan ....",
+                options: {
+                    a: "kaendahan gunung lan segara ing wayah esuk",
+                    b: "kesabaran lan jasane guru nalika mulang murid ing sekolah",
+                    c: "kegiatan dolanan bal-balan ing lapangan",
+                    d: "kahanane pasar nalika dina Minggu"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Lihat judulnya: 'Guruku' dan kata kuncinya: 'rawuh ing sekolahan', 'sabar', 'mulang ngelmu tanpa kesel'.",
+                    "Semua baris menggambarkan pengabdian dan kesabaran seorang guru dalam mendidik murid.",
+                    "Maka isi geguritan yang benar adalah b."
+                ]
+            },
+            {
+                id: 13,
+                type: "PG",
+                materi: "Geguritan",
+                level: "C1",
+                indikator: "Disajikan teks geguritan, murid dapat mengartikan kata dalam geguritan dengan benar.",
+                strategi: "Perhatikan kalimat tempat kata itu berada: 'Kanthi eseman kang endah' (dengan senyuman yang ...). Kata 'endah' berarti bagus/indah/apik.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+                        <p class="italic">Surya wiwit sumunar ing sisih wetan,<br>
+                        Manuk-manuk padha ngoceh kanthi swara kang <strong>endah</strong>,<br>
+                        Tanduran ijo royo-royo katon seger.</p>
+                    </div>
+                `,
+                question: "Tembung 'endah' ing geguritan dhuwur nduweni teges ....",
+                options: {
+                    a: "elek utawa rusak",
+                    b: "apik utawa nyenengake",
+                    c: "panas banget",
+                    d: "peteng dedhet"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Baca konteksnya: 'Manuk-manuk padha ngoceh kanthi swara kang endah' (burung-burung berkicau dengan suara yang ...).",
+                    "Dalam bahasa Jawa, 'endah' berarti indah, elok, bagus, atau 'apik lan nyenengake'.",
+                    "Jadi arti kata 'endah' adalah b. apik utawa nyenengake."
+                ]
+            },
+            {
+                id: 14,
+                type: "PG",
+                materi: "Geguritan",
+                level: "C1",
+                indikator: "Murid dapat mengidentifikasi salah satu topik yang dapat diungkapkan dalam geguritan.",
+                strategi: "Geguritan adalah puisi Jawa yang bebas temanya, biasanya mengungkapkan perasaan tentang alam, orang tua, sekolah, pahlawan, atau budi pekerti.",
+                question: "Ing ngisor iki kang kalebu topik utawa tema kang bisa diungkapake ing sajroning geguritan yaiku ....",
+                options: {
+                    a: "kaendahan alam, katresnan marang ibu, lan lingkungan sekolah",
+                    b: "daftar rega sembako ing toko",
+                    c: "jadwal piket kebersihan kelas awujud tabel",
+                    d: "aturan lalu lintas ing dalan tol"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat sifat geguritan sebagai karya sastra puisi: berisi ungkapan rasa, keindahan, dan nilai kehidupan.",
+                    "Daftar harga, tabel piket, dan aturan lalu lintas bukan topik puisi/geguritan.",
+                    "Topik yang tepat untuk geguritan adalah a."
+                ]
+            },
+            {
+                id: 15,
+                type: "PG",
+                materi: "Kosakata Bahasa Jawa",
+                level: "C2",
+                indikator: "Murid dapat menentukan cara penggunaan suara yang tepat saat menceritakan cerita rakyat.",
+                strategi: "Saat bercerita (nyritakake), suara harus jelas (cetha), cukup keras agar terdengar semua teman, dan naik-turun sesuai suasana (intonasi).",
+                question: "Nalika nyritakake cerita rakyat ing ngarep kelas, cara nggunakake swara kang trep yaiku ....",
+                options: {
+                    a: "swarane lirih banget nganti ora krungu kanca-kancane",
+                    b: "swarane cetha, seru-lirihe pas, lan intonasine cocog karo swasana crita",
+                    c: "maca cepet-cepet tanpa mandheg lan tanpa ekspresi",
+                    d: "mbengok-mbengok terus wiwit awal nganti pungkasan crita"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Bayangkan jika kamu mendengarkan teman bercerita: suara terlalu pelan (a), terlalu cepat (c), atau berteriak terus (d) membuat cerita sulit dinikmati.",
+                    "Bercerita yang baik memerlukan pelafalan jelas (cetha), volume pas, serta intonasi yang menyesuaikan suasana (senang, sedih, tegang).",
+                    "Jadi cara yang tepat adalah b."
+                ]
+            },
+            {
+                id: 16,
+                type: "PG",
+                materi: "Nyritakake Cerita Rakyat",
+                level: "C1",
+                indikator: "Murid dapat menentukan urutan struktur cerita yang benar.",
+                strategi: "Urutan cerita selalu runtut dari awal ke akhir: Pambuka (pengenalan tokoh) → Isi/Pasulayan (masalah) → Panutup (penyelesaian).",
+                question: "Urutan struktur cerita rakyat kang bener wiwit awal nganti pungkasan yaiku ....",
+                options: {
+                    a: "panutup – pambuka – isi",
+                    b: "isi – panutup – pambuka",
+                    c: "pambuka – isi (pasulayan) – panutup",
+                    d: "pambuka – panutup – isi"
+                },
+                answer: "c",
+                tutorSteps: [
+                    "Ingat 3 bagian utama cerita: Pambuka (awal/pengenalan), Isi/Pasulayan (tengah/konflik), dan Panutup (akhir/penyelesaian).",
+                    "Urutan yang runtut selalu dimulai dari pambuka dan diakhiri panutup.",
+                    "Maka jawaban yang benar adalah c. pambuka – isi (pasulayan) – panutup."
+                ]
+            },
+            {
+                id: 17,
+                type: "PG",
+                materi: "Aksara Jawa Dasar",
+                level: "C1",
+                indikator: "Murid dapat mengidentifikasi aksara Jawa dasar.",
+                strategi: "Hafalkan urutan 4 baris aksara Jawa (Hanacaraka): ha-na-ca-ra-ka | da-ta-sa-wa-la | pa-dha-ja-ya-nya | ma-ga-ba-tha-nga (jumlahnya 20 aksara).",
+                question: "Aksara Jawa dhasar (legena/carakan) cacahe ana 20, kang diwiwiti kanthi urutan baris kapisan yaiku ....",
+                options: {
+                    a: "ha, na, ca, ra, ka",
+                    b: "da, ta, sa, wa, la",
+                    c: "pa, dha, ja, ya, nya",
+                    d: "ma, ga, ba, tha, nga"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Ingat nama lain aksara Jawa: 'Hanacaraka' atau 'Carakan'.",
+                    "Baris 1: ha-na-ca-ra-ka; Baris 2: da-ta-sa-wa-la; Baris 3: pa-dha-ja-ya-nya; Baris 4: ma-ga-ba-tha-nga.",
+                    "Jadi urutan baris pertama (kapisan) adalah a. ha, na, ca, ra, ka."
+                ]
+            },
+            {
+                id: 18,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C2",
+                indikator: "Murid dapat mengidentifikasi aksara Jawa dasar.",
+                strategi: "Perhatikan bentuk aksara yang memiliki 3 kaki dengan 'kuncung/lengkungan' di kaki tengah dan tanpa ekor tambahan: `ꦏ` adalah aksara 'ka'.",
+                question: "Wujude aksara Jawa dhasar <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>ꦏ</span> diwaca ....",
+                options: { a: "ha", b: "na", c: "ka", d: "la" },
+                answer: "c",
+                tutorSteps: [
+                    "Bandingkan bentuknya: ha (`ꦲ`), na (`ꦤ`), ka (`ꦏ`), la (`ꦭ`).",
+                    "Aksara `ꦏ` mirip dengan `ꦤ` tetapi memiliki tambahan lengkungan kecil di kaki terakhirnya (khas aksara 'ka').",
+                    "Jadi aksara tersebut dibaca c. ka."
+                ]
+            },
+            {
+                id: 19,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C3",
+                indikator: "Murid dapat menentukan penggunaan pasangan dalam kata.",
+                strategi: "Jika ada huruf mati (konsonan) di tengah kata/kalimat seperti 'n' pada 'mangan sega', kita TIDAK memakai pangkon di tengah kalimat, melainkan memakai PASANGAN aksara berikutnya (`sa`).",
+                question: "Kanggo nulis tembung 'mangan sega' nganggo aksara Jawa, aksara 'na' supaya mati swarane ('n') kudu diwenehi ....",
+                options: {
+                    a: "pasangan aksara 'sa'",
+                    b: "pasangan aksara 'ma'",
+                    c: "sandhangan wulu",
+                    d: "sandhangan layar"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Uraikan suku kata 'mangan sega': ma – nga – n – se – ga.",
+                    "Huruf mati 'n' berada tepat sebelum suku kata 'se' (aksara 'sa' + pepet).",
+                    "Untuk mematikan aksara 'na' di tengah kalimat, aksara di belakangnya ('sa') diubah menjadi pasangan 'sa' (`꧀ꦱ`). Jawabannya a."
+                ]
+            },
+            {
+                id: 20,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C1",
+                indikator: "Murid dapat mengidentifikasi pasangan aksara Jawa dengan benar.",
+                strategi: "Ingat 3 pasangan yang ditulis di SAMPING KANAN aksara yang dimatikan: pasangan ha (`꧀ꦲ`), pasangan sa (`꧀ꦱ`), dan pasangan pa (`꧀ꦥ`).",
+                question: "Pasangan aksara Jawa kang wujude <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>꧀ꦥ</span> (mapan ing sisih tengene aksara) yaiku pasangan ....",
+                options: { a: "ha", b: "pa", c: "ma", d: "ba" },
+                answer: "b",
+                tutorSteps: [
+                    "Ingat 3 pasangan yang posisinya sejajar di sebelah kanan aksara: ha, sa, dan pa.",
+                    "Bentuk pasangan `꧀ꦥ` mirip angka 2 terbalik / separuh dari bentuk aksara `ꦥ` (pa).",
+                    "Jadi pasangan tersebut adalah b. pa."
+                ]
+            },
+            {
+                id: 21,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C2",
+                indikator: "Murid dapat membaca tulisan aksara Jawa sederhana.",
+                strategi: "Baca satu per satu dari kiri ke kanan beserta sandhangan di bawah/atasnya: `ꦩ` (ma) + `ꦕ` (ca) + `ꦧꦸ` (ba+suku = bu) + `ꦏꦸ` (ka+suku = ku).",
+                question: "Tulisan aksara Jawa <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>ꦩꦕꦧꦸꦏꦸ</span> yen diwaca unine ....",
+                options: {
+                    a: "maca buku",
+                    b: "tuku gula",
+                    c: "gawa kayu",
+                    d: "nulis layang"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Pecah aksara satu per satu: `ꦩ` = ma, `ꦕ` = ca.",
+                    "Lanjutkan dua aksara terakhir yang punya sandhangan suku (bunyi 'u' di bawah): `ꦧꦸ` = bu, `ꦏꦸ` = ku.",
+                    "Gabungkan semuanya: ma-ca bu-ku → a. maca buku."
+                ]
+            },
+            {
+                id: 22,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C3",
+                indikator: "Murid dapat menentukan tulisan aksara Jawa yang tepat.",
+                strategi: "Ubah kata 'tuku gula' per suku kata: tu (`ꦠꦸ`) + ku (`ꦏꦸ`) + gu (`ꦒꦸ`) + la (`ꦭ`). Tiga suku kata pertama memakai sandhangan suku (u)!",
+                question: "Tulisan aksara Jawa kang bener kanggo tembung 'tuku gula' yaiku ....",
+                options: {
+                    a: "<span class='aksara-jawa text-xl'>ꦠꦸꦏꦸꦒꦸꦭ</span>",
+                    b: "<span class='aksara-jawa text-xl'>ꦠꦏꦒꦭ</span>",
+                    c: "<span class='aksara-jawa text-xl'>ꦠꦶꦏꦶꦒꦶꦭ</span>",
+                    d: "<span class='aksara-jawa text-xl'>ꦧꦸꦏꦸꦒꦸꦭ</span>"
+                },
+                answer: "a",
+                tutorSteps: [
+                    "Perhatikan huruf vokal pada 'tuku gula': tu (u), ku (u), gu (u), la (a).",
+                    "Bunyi 'u' menggunakan sandhangan suku (`◌ꦸ`) di bawah aksara: `ꦠꦸ` (tu), `ꦏꦸ` (ku), `ꦒꦸ` (gu), lalu `ꦭ` (la) tanpa sandhangan.",
+                    "Maka penulisan yang paling tepat adalah a. `ꦠꦸꦏꦸꦒꦸꦭ`."
+                ]
+            },
+            {
+                id: 23,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C3",
+                indikator: "Disajikan kalimat berhuruf Jawa, murid dapat membaca tulisan aksara Jawa sederhana.",
+                strategi: "Cari letak pasangan dan sandhangan: `ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀ꦥꦱꦂ` -> ba-pa-k + ti-n-da-k + pa-sa-r.",
+                question: "Ukara mawa aksara Jawa <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>ꦧꦥꦏ꧀ꦠꦶꦤ꧀ꦢꦏ꧀ꦥꦱꦂ</span> diwaca ....",
+                options: {
+                    a: "bapak maca koran",
+                    b: "bapak tindak pasar",
+                    c: "ibu tuku beras",
+                    d: "adhik dolan latar"
+                },
+                answer: "b",
+                tutorSteps: [
+                    "Kata 1: `ꦧ` (ba) + `ꦥ` (pa) + `ꦏ` (k, dimatikan oleh pasangan `ta` di bawahnya) = 'bapak'.",
+                    "Kata 2: `꧀ꦠꦶ` (ti) + `ꦤ` (n, dimatikan pasangan `da`) + `꧀ꦢ` (da) + `ꦏ` (k, dimatikan pasangan `pa`) = 'tindak'.",
+                    "Kata 3: `꧀ꦥ` (pa) + `ꦱꦂ` (sa + layar = sar) = 'pasar'. Jadi bacaannya b. bapak tindak pasar."
+                ]
+            },
+            {
+                id: 24,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C3",
+                indikator: "Murid dapat mengidentifikasi nama pasangan aksara Jawa.",
+                strategi: "Amati bentuk pasangan yang berada di bawah aksara (`꧀ꦠ` dan `꧀ꦱ`): pasangan `꧀ꦠ` memiliki 2 lengkungan kecil di bawah, sedangkan `꧀ꦱ` di samping kanan.",
+                question: "Wujude pasangan aksara Jawa <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>꧀ꦱ</span> diarani pasangan aksara ....",
+                options: { a: "na", b: "ca", c: "sa", d: "wa" },
+                answer: "c",
+                tutorSteps: [
+                    "Perhatikan ciri pasangan `꧀ꦱ`: bentuknya mirip lengkungan ganda yang diletakkan di sebelah kanan aksara.",
+                    "Ingat 3 pasangan di kanan aksara: ha (`꧀ꦲ`), sa (`꧀ꦱ`), pa (`꧀ꦥ`).",
+                    "Bentuk tersebut adalah pasangan c. sa."
+                ]
+            },
+            {
+                id: 25,
+                type: "PG",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C3",
+                indikator: "Disajikan kalimat berhuruf Jawa, murid dapat menentukan pasangan aksara Jawa yang tepat.",
+                strategi: "Baca dulu kalimat Jawanya (`ꦩꦔꦤ꧀ꦱꦼꦒ` = mangan sega), lalu cari huruf apa yang berada tepat setelah huruf mati ('n').",
+                question: "Ing ukara aksara Jawa <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>ꦩꦔꦤ꧀ꦱꦼꦒ</span> (mangan sega), pasangan aksara Jawa kang digunakake yaiku pasangan ....",
+                options: { a: "ma", b: "nga", c: "sa", d: "ga" },
+                answer: "c",
+                tutorSteps: [
+                    "Amati kata 'mangan sega': ada huruf mati 'n' di akhir kata 'mangan'.",
+                    "Huruf hidup yang muncul tepat setelah 'n' adalah suku kata 'se' (aksara 'sa' ber-pepet).",
+                    "Maka pasangan yang digunakan untuk mematikan 'na' adalah c. pasangan sa (`꧀ꦱ`)."
+                ]
+            },
+
+            // --- ISIAN SINGKAT (26 - 35) ---
+            {
+                id: 26,
+                type: "ISIAN",
+                materi: "Cerita Rakyat",
+                level: "C1",
+                indikator: "Murid dapat menyebutkan pengertian cerita rakyat.",
+                strategi: "Cerita rakyat diceritakan dari generasi ke generasi secara lisan; istilah bahasa Jawanya 'turun-temurun' (atau 'anonim' karena tak diketahui pengarangnya).",
+                question: "Cerita rakyat yaiku crita kang ngrembaka ing masyarakat kanthi cara lesan lan dicritakake kanthi cara ....",
+                formatHint: "contoh: turun-temurun",
+                acceptedAnswers: ["turun-temurun", "turun temurun", "gugon tuhon", "saka generasi menyang generasi"],
+                answerDisplay: "turun-temurun",
+                tutorSteps: [
+                    "Ingat ciri utama penyebaran cerita rakyat dari kakek-nenek kepada anak dan cucu.",
+                    "Penyebaran dari satu generasi ke generasi berikutnya disebut turun-temurun.",
+                    "Jadi jawaban isian yang tepat adalah: turun-temurun."
+                ]
+            },
+            {
+                id: 27,
+                type: "ISIAN",
+                materi: "Cerita Rakyat",
+                level: "C1",
+                indikator: "Murid dapat menyebutkan salah satu contoh cerita rakyat Jawa.",
+                strategi: "Sebutkan satu judul cerita rakyat Jawa yang paling kamu ingat, misalnya Timun Mas, Rawa Pening, Keong Mas, Roro Jonggrang, atau Andhe-Andhe Lumut.",
+                question: "Salah sawijining tuladha cerita rakyat kang asale saka tlatah Jawa yaiku ....",
+                formatHint: "contoh: Timun Mas / Rawa Pening",
+                acceptedAnswers: ["timun mas", "rawa pening", "keong mas", "roro jonggrang", "andhe-andhe lumut", "ande-ande lumut", "jaka tarub", "baru klinthing", "candi prambanan", "kancil lan baya"],
+                answerDisplay: "Timun Mas (utawa Rawa Pening / Keong Mas)",
+                tutorSteps: [
+                    "Ingat judul-judul cerita rakyat dari Jawa Tengah atau Jawa Timur yang pernah dibaca di kelas.",
+                    "Contoh yang paling terkenal: Timun Mas, Rawa Pening, Keong Mas, Roro Jonggrang, Jaka Tarub, Andhe-Andhe Lumut.",
+                    "Tulis salah satu judul tersebut dengan ejaan yang rapi."
+                ]
+            },
+            {
+                id: 28,
+                type: "ISIAN",
+                materi: "Tembang Gambuh",
+                level: "C1",
+                indikator: "Murid dapat menyebutkan jumlah gatra dalam tembang Gambuh.",
+                strategi: "Ingat rumus Tembang Gambuh: 7u, 10u, 12i, 8u, 8o -> ada 5 baris (5 gatra).",
+                question: "Cacahe larik (guru gatra) ing sajroning sapada tembang Gambuh ana .... gatra.",
+                formatHint: "angka atau huruf, contoh: 5",
+                acceptedAnswers: ["5", "lima", "gangsal"],
+                answerDisplay: "5 (lima)",
+                tutorSteps: [
+                    "Hitung urutan paugeran tembang Gambuh: (1) 7u, (2) 10u, (3) 12i, (4) 8u, (5) 8o.",
+                    "Totalnya ada 5 baris (gatra) dalam satu bait (sapada).",
+                    "Jadi jawabannya adalah: 5 (atau lima)."
+                ]
+            },
+            {
+                id: 29,
+                type: "ISIAN",
+                materi: "Tembang Gambuh",
+                level: "C1",
+                indikator: "Murid dapat mengidentifikasi pengertian yang berkaitan dengan tembang Gambuh.",
+                strategi: "Ingat 3 istilah paugeran tembang: jumlah baris = guru gatra, jumlah suku kata = guru wilangan, bunyi vokal akhir = guru lagu.",
+                question: "Cacahing wanda (suku kata) ing saben sagatra tembang Gambuh diarani ....",
+                formatHint: "2 kata, contoh: guru wilangan",
+                acceptedAnswers: ["guru wilangan", "wilangan"],
+                answerDisplay: "guru wilangan",
+                tutorSteps: [
+                    "Perhatikan kata kunci: 'cacahing wanda' (jumlah suku kata) pada setiap baris (sagatra).",
+                    "Kata 'wilangan' dalam bahasa Jawa berarti bilangan/hitungan.",
+                    "Jadi istilah yang tepat adalah: guru wilangan."
+                ]
+            },
+            {
+                id: 30,
+                type: "ISIAN",
+                materi: "Geguritan",
+                level: "C1",
+                indikator: "Disajikan teks geguritan, murid dapat menentukan isi geguritan.",
+                strategi: "Cari objek utama yang digambarkan bersih, indah, dan penuh bunga pada teks geguritan di atas.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+                        <p class="italic">Saben esuk dak sapu resik,<br>
+                        Kembang mawar lan melathi mekar wangi,<br>
+                        Ora ana sampah plastik kang sumebar,<br>
+                        Ati bungah nyawang taman sekolahku.</p>
+                    </div>
+                `,
+                question: "Geguritan ing dhuwur nyritakake babagan karesikan lan kaendahan ....",
+                formatHint: "contoh: taman sekolah",
+                acceptedAnswers: ["taman sekolah", "taman sekolahku", "sekolah", "lingkungan sekolah"],
+                answerDisplay: "taman sekolah",
+                tutorSteps: [
+                    "Baca baris terakhir geguritan: 'Ati bungah nyawang taman sekolahku.'",
+                    "Baris-baris sebelumnya juga menceritakan menyapu bersih, bunga mekar, dan tidak ada sampah plastik.",
+                    "Jadi isi geguritan tersebut tentang kebersihan dan keindahan: taman sekolah."
+                ]
+            },
+            {
+                id: 31,
+                type: "ISIAN",
+                materi: "Geguritan",
+                level: "C2",
+                indikator: "Disajikan teks geguritan, murid dapat menentukan sinonim dari kata dalam geguritan.",
+                strategi: "Sinonim (tembung padha tegese) dari 'surya' dalam bahasa Jawa adalah 'srengenge' (matahari).",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+                        <p class="italic">Nalika <strong>surya</strong> wiwit mlebu ing sisih kulon,<br>
+                        Langit sore katon abang mbranang,<br>
+                        Wayahe bocah-bocah bali menyang omah.</p>
+                    </div>
+                `,
+                question: "Sinonim (tembung kang padha tegese) saka tembung 'surya' ing geguritan dhuwur yaiku ....",
+                formatHint: "1 kata bahasa Jawa, contoh: srengenge",
+                acceptedAnswers: ["srengenge", "matahari", "bagaskara", "sang hyang surya"],
+                answerDisplay: "srengenge",
+                tutorSteps: [
+                    "Lihat petunjuk kalimatnya: 'wiwit mlebu ing sisih kulon' (mulai terbenam di sebelah barat) dan 'langit sore'.",
+                    "Benda langit yang terbenam di barat saat sore adalah matahari.",
+                    "Dalam bahasa Jawa sehari-hari, sinonim 'surya' adalah: srengenge."
+                ]
+            },
+            {
+                id: 32,
+                type: "ISIAN",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C1",
+                indikator: "Murid dapat menentukan pasangan aksara Jawa.",
+                strategi: "Pasangan aksara Jawa berfungsi untuk mematikan (ngilangake vokal 'a') aksara Jawa yang ada tepat di depannya.",
+                question: "Kagunane pasangan aksara Jawa yaiku kanggo .... aksara Jawa kang mapan ing sangarepe.",
+                formatHint: "1 kata, contoh: mateni",
+                acceptedAnswers: ["mateni", "ngilangake vokal", "mematikan", "nyigeg"],
+                answerDisplay: "mateni",
+                tutorSteps: [
+                    "Ingat fungsi utama pasangan saat menulis kata yang memiliki huruf konsonan mati di tengah kalimat.",
+                    "Pasangan bertugas menghilangkan bunyi vokal 'a' atau mematikan (mateni/nyigeg) aksara di depannya.",
+                    "Jadi isian yang paling tepat adalah: mateni."
+                ]
+            },
+            {
+                id: 33,
+                type: "ISIAN",
+                materi: "Aksara Jawa lan Pasangan",
+                level: "C1",
+                indikator: "Murid dapat menyebutkan jumlah pasangan dalam aksara Jawa.",
+                strategi: "Setiap satu aksara legena punya satu pasangan. Karena aksara legena ada 20, maka jumlah pasangannya juga 20.",
+                question: "Cacahe pasangan ing aksara Jawa kabeh ana ....",
+                formatHint: "angka, contoh: 20",
+                acceptedAnswers: ["20", "rong puluh", "kalih dasa"],
+                answerDisplay: "20 (rong puluh)",
+                tutorSteps: [
+                    "Ingat jumlah aksara Jawa dasar (ha sampai nga) adalah 20 aksara.",
+                    "Masing-masing aksara memiliki tepat 1 bentuk pasangan.",
+                    "Jadi jumlah pasangan aksara Jawa seluruhnya ada: 20."
+                ]
+            },
+            {
+                id: 34,
+                type: "ISIAN",
+                materi: "Nulis Aksara Jawa",
+                level: "C3",
+                indikator: "Disajikan kalimat pendek berhuruf Jawa, murid dapat menentukan pasangan aksara Jawa dengan benar.",
+                strategi: "Baca kalimatnya: `ꦩꦔꦤ꧀ꦧꦏ꧀ꦱꦺꦴ` -> ma-nga-n + ba-k + so. Ada 2 pasangan: pasangan 'ba' (`꧀ꦧ`) dan pasangan 'sa' (`꧀ꦱ`). Di sini fokus pada pasangan setelah 'na'!",
+                question: "Ing ukara <span class='aksara-jawa text-2xl font-bold text-amber-800 px-1.5'>ꦩꦔꦤ꧀ꦫꦺꦴꦠꦶ</span> (mangan roti), aksara 'na' dipateni nganggo pasangan aksara ....",
+                formatHint: "1 suku kata, contoh: ra",
+                acceptedAnswers: ["ra", "pasangan ra", "ro"],
+                answerDisplay: "ra",
+                tutorSteps: [
+                    "Baca kalimat aksara Jawanya: `ꦩꦔꦤ꧀ꦫꦺꦴꦠꦶ` = 'mangan roti'.",
+                    "Huruf mati 'n' berada tepat sebelum kata 'roti' yang diawali aksara 'ra' (diberi taling tarung jadi 'ro').",
+                    "Jadi aksara 'na' dimatikan menggunakan pasangan aksara: ra."
+                ]
+            },
+            {
+                id: 35,
+                type: "ISIAN",
+                materi: "Nulis Aksara Jawa",
+                level: "C3",
+                indikator: "Murid dapat mengubah kata latin menjadi kata berhuruf Jawa dengan benar.",
+                strategi: "Susun aksara 'buku': `ꦧ` + suku (`ꦸ`) = `ꦧꦸ` (bu), lalu `ꦏ` + suku (`ꦸ`) = `ꦏꦸ` (ku). Kamu bisa klik tombol bantu aksara di bawah kolom ketik!",
+                question: "Tembung latin 'buku' yen ditulis nganggo aksara Jawa dadine ....",
+                formatHint: "Klik tombol aksara di bawah untuk menyusun: ꦧꦸꦏꦸ",
+                aksaraPad: ["ꦧꦸ", "ꦏꦸ", "ꦠꦸ", "ꦒꦸ", "ꦭ", "ꦱ", "ꦥꦶ"],
+                acceptedAnswers: ["ꦧꦸꦏꦸ", "ba suku ka suku"],
+                answerDisplay: "ꦧꦸꦏꦸ (ba+suku, ka+suku)",
+                tutorSteps: [
+                    "Pecah kata 'buku' menjadi dua suku kata: 'bu' dan 'ku'.",
+                    "Suku kata 'bu' ditulis dengan aksara ba + sandhangan suku (`ꦧꦸ`).",
+                    "Suku kata 'ku' ditulis dengan aksara ka + sandhangan suku (`ꦏꦸ`). Gabungannya menjadi: ꦧꦸꦏꦸ."
+                ]
+            },
+
+            // --- URAIAN / ESSAY (36 - 40) ---
+            {
+                id: 36,
+                type: "URAIAN",
+                materi: "Cerita Rakyat",
+                level: "C2",
+                indikator: "Murid dapat mengidentifikasi pengertian dan jenis-jenis cerita rakyat.",
+                strategi: "Jawab 2 permintaan soal: (1) pengertian cerita rakyat, dan (2) sebutkan minimal 3 jenis cerita rakyat (legenda, fabel, mite, sage).",
+                question: "Jlentrehna apa kang diarani cerita rakyat, lan sebutna 3 jinise cerita rakyat!",
+                formatHint: "Tulis pengertian cerita rakyat + 3 jenisnya",
+                sampleAnswer: "Pengertian:\nCerita rakyat yaiku crita kang ngrembaka ing masyarakat kanthi cara turun-temurun (lesan) lan ora diweruhi sapa pangriptane (anonim).\n\n3 Jinise cerita rakyat:\n1. Legenda (crita asal-usul papan, tuladha: Rawa Pening).\n2. Fabel (crita kang paragane kewan, tuladha: Kancil lan Baya).\n3. Mite (crita babagan dewa utawa kapercayan gaib) utawa Sage (crita kepahlawanan).",
+                checklist: [
+                    "Menjelaskan pengertian cerita rakyat (berkembang turun-temurun di masyarakat, anonim)",
+                    "Menyebutkan minimal 3 jenis cerita rakyat (legenda, fabel, mite, atau sage)"
+                ],
+                tutorSteps: [
+                    "Bagian pertama: tuliskan definisi cerita rakyat (crita turun-temurun ing masyarakat lan ora diweruhi pangriptane).",
+                    "Bagian kedua: sebutkan 3 jenis cerita rakyat yang sudah dipelajari: Legenda, Fabel, dan Mite (bisa juga Sage).",
+                    "Tambahkan sedikit keterangan singkat tiap jenisnya agar jawabanmu makin lengkap."
+                ]
+            },
+            {
+                id: 37,
+                type: "URAIAN",
+                materi: "Nyritakake Cerita Rakyat",
+                level: "C3",
+                indikator: "Murid dapat menceritakan kembali sebuah cerita rakyat dengan benar.",
+                strategi: "Pilih satu cerita rakyat Jawa yang paling kamu kuasai (misalnya Timun Mas atau Rawa Pening), lalu tulis dalam 3–4 kalimat runtut: Pambuka → Isi → Panutup.",
+                question: "Critakna maneh kanthi ringkes lan runtut (3–4 ukara) salah sawijining cerita rakyat Jawa kang kokweruhi!",
+                formatHint: "Tulis ringkasan cerita rakyat Jawa (awal, tengah, akhir)",
+                sampleAnswer: "Tuladha Ringkesan Cerita 'Timun Mas':\n1. (Pambuka) Ing jaman biyen, Mbok Srini entuk bayi wadon ayu saka woh timun warna emas kang dijenengi Timun Mas.\n2. (Isi) Nalika wis gedhe, Timun Mas dioyak dening Buta Ijo kang arep njaluk janji marang Mbok Srini. Timun Mas mlayu lan nyebarake wiji timun, dom, uyah, sarta trasi.\n3. (Panutup) Wekasane Buta Ijo klelep ing segara lendhut saka trasi mau, dene Timun Mas slamet lan urip tentrem karo ibune.",
+                checklist: [
+                    "Menyebutkan judul dan tokoh cerita rakyat Jawa",
+                    "Memuat alur yang runtut (pambuka, isi/masalah, dan panutup/akhir cerita)",
+                    "Menggunakan bahasa Jawa yang sopan dan mudah dipahami"
+                ],
+                tutorSteps: [
+                    "Pilih satu cerita rakyat Jawa yang paling mudah diingat, misalnya 'Timun Mas' atau 'Rawa Pening'.",
+                    "Kalimat 1 (Pambuka): kenalkan tokoh utamanya. Kalimat 2 (Isi): tuliskan masalah yang terjadi.",
+                    "Kalimat 3 (Panutup): tuliskan bagaimana akhir ceritanya."
+                ]
+            },
+            {
+                id: 38,
+                type: "URAIAN",
+                materi: "Geguritan",
+                level: "C2",
+                indikator: "Disajikan teks isi geguritan, murid dapat menentukan pesan berdasarkan konteks geguritan.",
+                strategi: "Cari ajakan atau nasihat baik (pitutur luhur) yang ingin disampaikan penulis geguritan kepada pembaca.",
+                stimulusHtml: `
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1.5">Geguritan: Sregep Sinau</p>
+                        <p class="italic">He kanca-kanca ayo padha tangi esuk,<br>
+                        Aja kesed maca buku lan nggarap tugas,<br>
+                        Ngelmu iku minangka sangu ing tembe mburi,<br>
+                        Supaya cita-citamu bisa kaleksanan.</p>
+                    </div>
+                `,
+                question: "Apa pesen (pitutur luhur/amanat) kang bisa dijupuk saka geguritan ing dhuwur?",
+                formatHint: "Tuliskan nasihat/pesan baik dari geguritan tersebut",
+                sampleAnswer: "Pesen (pitutur luhur) saka geguritan ing dhuwur yaiku:\n1. Kita kudu sregep sinau, tangi esuk, lan ora oleh kesed maca buku utawa nggarap tugas.\n2. Ngelmu iku penting banget kanggo sangu masa depan supaya cita-cita bisa kaleksanan.",
+                checklist: [
+                    "Menyebutkan ajakan rajin belajar / tidak malas membaca buku dan mengerjakan tugas",
+                    "Menyebutkan tujuannya (ilmu sebagai bekal masa depan agar cita-cita tercapai)"
+                ],
+                tutorSteps: [
+                    "Baca kalimat ajakan di baris 1 dan 2: 'tangi esuk', 'aja kesed maca buku lan nggarap tugas'.",
+                    "Baca alasannya di baris 3 dan 4: ilmu adalah bekal masa depan agar cita-cita tercapai.",
+                    "Rangkai menjadi kalimat nasihat (pitutur luhur) yang jelas dan rapi."
+                ]
+            },
+            {
+                id: 39,
+                type: "URAIAN",
+                materi: "Geguritan",
+                level: "C3",
+                indikator: "Murid dapat membuat geguritan sederhana.",
+                strategi: "Buat 1 bait geguritan (minimal 4 larik/baris) dengan kata-kata sederhana tentang Ibu, Sekolah, atau Alam. Jangan lupa beri judul (irah-irahan)!",
+                question: "Gawea geguritan prasaja (sederhana) sapada (4 larik) kanthi tema 'Ibu' utawa 'Sekolahku'!",
+                formatHint: "Tulis judul + 4 baris geguritan bahasa Jawa",
+                sampleAnswer: "Tuladha Geguritan:\n\nSekolahku\nSekolahku katon resik lan asri,\nKembang warna-warni mekar ing plataran,\nIng kene aku sinau karo kanca lan guru,\nNggolek ngelmu kanthi ati kang bungah.",
+                checklist: [
+                    "Memiliki judul (irah-irahan) yang sesuai tema",
+                    "Terdiri dari minimal 4 baris (larik) berbentuk puisi/geguritan",
+                    "Menggunakan pilihan kata bahasa Jawa yang sopan dan sesuai tema"
+                ],
+                tutorSteps: [
+                    "Tentukan dulu temanya: pilih 'Ibu' atau 'Sekolahku', lalu tulis judulnya di baris paling atas.",
+                    "Buat 4 baris pendek yang menggambarkan perasaan atau suasana tema tersebut (misal: resik lan asri, sinau karo guru, ati bungah).",
+                    "Periksa kembali agar setiap baris enak dibaca dan sesuai tema."
+                ]
+            },
+            {
+                id: 40,
+                type: "URAIAN",
+                materi: "Aksara Jawa lan Pasangane",
+                level: "C3",
+                indikator: "Disajikan kalimat sederhana, murid dapat menulis kata/kalimat sederhana menggunakan aksara Jawa dan pasangan.",
+                strategi: "Pecah kalimat 'Adhik mangan sega' per suku kata, tandai huruf mati ('k' dan 'n'), lalu ubah aksara di belakang huruf mati menjadi PASANGAN (`꧀ꦩ` dan `꧀ꦱ`).",
+                question: "Tulisen ukara 'Adhik mangan sega' nganggo aksara Jawa lan pasangane kanthi bener!",
+                formatHint: "Tulis rincian aksara & pasangan atau susunan aksara Jawanya",
+                sampleAnswer: "Tulisan Aksara Jawa 'Adhik mangan sega':\nꦲꦝꦶꦏ꧀ꦩꦔꦤ꧀ꦱꦼꦒ\n\nRincian panulisane:\n• A = ꦲ (ha)\n• dhi = ꦝꦶ (dha + wulu)\n• k = ꦏ (ka, dipateni pasangan ma)\n• ma = ꧀ꦩ (pasangan ma)\n• nga = ꦔ (nga)\n• n = ꦤ (na, dipateni pasangan sa)\n• se = ꧀ꦱꦼ (pasangan sa + pepet)\n• ga = ꦒ (ga)",
+                checklist: [
+                    "Menuliskan 'Adhik' dengan aksara ha + dha(wulu) + ka (ꦲꦝꦶꦏ)",
+                    "Menggunakan pasangan 'ma' (꧀ꦩ) untuk mematikan aksara 'ka'",
+                    "Menggunakan pasangan 'sa' + pepet (꧀ꦱꦼ) untuk mematikan aksara 'na' lalu diakhiri aksara 'ga' (ꦒ)"
+                ],
+                tutorSteps: [
+                    "Pecah kalimat menjadi suku kata: A – dhi – k – ma – nga – n – se – ga.",
+                    "Tulis 'Adhik': `ꦲ` (ha) + `ꦝꦶ` (dha+wulu) + `ꦏ` (ka). Karena 'k' mati di tengah kalimat, 'ma' di belakangnya ditulis sebagai pasangan `꧀ꦩ`.",
+                    "Lanjutkan `ꦔ` (nga) + `ꦤ` (na). Karena 'n' mati, 'se' ditulis sebagai pasangan `sa` + pepet (`꧀ꦱꦼ`), lalu tutup dengan `ꦒ` (ga). Hasil akhirnya: ꦲꦝꦶꦏ꧀ꦩꦔꦤ꧀ꦱꦼꦒ."
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI & PENYIMPANAN LOKAL (LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = "bedah_kisi_basa_jawa_kls4_v1";
+
+        const appState = {
+            category: "ALL",        // ALL | PG | ISIAN | URAIAN
+            activeId: 1,            // Nomor soal yang sedang dibuka
+            mastered: [],           // Daftar ID soal yang ditandai sudah paham
+            selectedPg: {},         // Pilihan PG sementara sebelum dicek
+            checkedAnswers: {},     // Hasil jawaban per ID: { value, isCorrect }
+            revealedSteps: {}       // Jumlah langkah tutor yang terbuka per ID
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.mastered)) appState.mastered = parsed.mastered;
+                if (parsed.checkedAnswers && typeof parsed.checkedAnswers === "object") {
+                    appState.checkedAnswers = parsed.checkedAnswers;
+                }
+            } catch (err) {
+                console.warn("Gagal memuat progres tersimpan:", err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mastered: appState.mastered,
+                    checkedAnswers: appState.checkedAnswers
+                }));
+            } catch (err) {
+                console.warn("Gagal menyimpan progres:", err);
+            }
+        }
+
+        // =========================================================================
+        // 3. FUNGSI PEMBANTU (FILTER, NORMALISASI JAWABAN, TOAST)
+        // =========================================================================
+        function getFilteredQuestions() {
+            if (appState.category === "ALL") return QUESTIONS_DATA;
+            return QUESTIONS_DATA.filter(q => q.type === appState.category);
+        }
+
+        function getTypeShortLabel(type) {
+            if (type === "PG") return "Pilihan Ganda";
+            if (type === "ISIAN") return "Isian";
+            return "Uraian";
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeText(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[.,!?;:"'()]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function isIsianCorrect(q, userValue) {
+            const cleaned = normalizeText(userValue);
+            if (!cleaned || !Array.isArray(q.acceptedAnswers)) return false;
+            return q.acceptedAnswers.some(ans => normalizeText(ans) === cleaned);
+        }
+
+        let toastTimer = null;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-msg");
+            const iconEl = document.getElementById("toast-icon");
+            if (!toast || !msgEl || !iconEl) return;
+
+            msgEl.textContent = message;
+            iconEl.textContent = icon;
+            toast.classList.remove("hidden");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2600);
+        }
+
+        // =========================================================================
+        // 4. RENDERING PROGRES, PEMILIH NOMOR, DAN 1 SOAL AKTIF (MINIMALIS)
+        // =========================================================================
+        function updateProgressUI() {
+            const countEl = document.getElementById("progress-count");
+            if (countEl) countEl.textContent = appState.mastered.length;
+        }
+
+        function renderApp() {
+            const filtered = getFilteredQuestions();
+
+            if (filtered.length > 0 && !filtered.some(q => q.id === appState.activeId)) {
+                appState.activeId = filtered[0].id;
+            }
+
+            renderJumpSelect(filtered);
+            renderActiveQuestion(filtered);
+            updateProgressUI();
+        }
+
+        function renderJumpSelect(filtered) {
+            const selectEl = document.getElementById("jump-select");
+            if (!selectEl) return;
+
+            selectEl.innerHTML = filtered.map(q => {
+                const doneMark = appState.mastered.includes(q.id) ? " ✓" : "";
+                return `<option value="${q.id}" ${q.id === appState.activeId ? "selected" : ""}>No. ${q.id}${doneMark}</option>`;
+            }).join("");
+        }
+
+        function renderActiveQuestion(filtered) {
+            const container = document.getElementById("active-question-card");
+            if (!filtered.length) return;
+
+            const currentIndex = filtered.findIndex(q => q.id === appState.activeId);
+            const q = filtered[currentIndex] || filtered[0];
+            const prevQ = currentIndex > 0 ? filtered[currentIndex - 1] : null;
+            const nextQ = currentIndex < filtered.length - 1 ? filtered[currentIndex + 1] : null;
+
+            const isMastered = appState.mastered.includes(q.id);
+            const checkedObj = appState.checkedAnswers[q.id];
+            const revealedCount = appState.revealedSteps[q.id] || 0;
+            const totalSteps = q.tutorSteps.length;
+            const allRevealed = revealedCount >= totalSteps;
+
+            // Teks bacaan, tembang Gambuh, atau geguritan (jika ada)
+            const stimulusBlock = q.stimulusHtml ? `<div class="mb-4">${q.stimulusHtml}</div>` : "";
+
+            // Area Jawaban
+            let answerInputHtml = "";
+
+            if (q.type === "PG") {
+                const chosenKey = appState.selectedPg[q.id] || (checkedObj ? checkedObj.value : "");
+                const keys = ["a", "b", "c", "d"];
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2">
+                        ${keys.map(k => {
+                            const isChosen = chosenKey === k;
+                            const isChecked = Boolean(checkedObj);
+                            const isKeyCorrect = k === q.answer;
+
+                            let optCls = "border-slate-200 hover:border-slate-300 hover:bg-slate-50/70 text-slate-700";
+                            let letterCls = "text-slate-400";
+                            let statusText = "";
+
+                            if (isChecked) {
+                                if (isChosen && isKeyCorrect) {
+                                    optCls = "bg-emerald-50/70 border-emerald-500 text-emerald-950 font-medium";
+                                    letterCls = "text-emerald-600";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-emerald-600">Benar</span>`;
+                                } else if (isChosen && !isKeyCorrect) {
+                                    optCls = "bg-rose-50/70 border-rose-400 text-rose-900 font-medium";
+                                    letterCls = "text-rose-500";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-rose-500">Salah</span>`;
+                                } else if (isKeyCorrect && allRevealed) {
+                                    optCls = "bg-emerald-50/40 border-emerald-400 text-emerald-900 font-medium";
+                                    letterCls = "text-emerald-600";
+                                    statusText = `<span class="ml-auto text-xs font-semibold text-emerald-600">Kunci</span>`;
+                                }
+                            } else if (isChosen) {
+                                optCls = "bg-amber-50/70 border-amber-500 text-amber-950 font-medium";
+                                letterCls = "text-amber-700";
+                            }
+
+                            return `
+                                <button onclick="pickPgOption(${q.id}, '${k}')"
+                                    class="w-full text-left px-4 py-3 rounded-xl border transition flex items-start gap-3 active:scale-[0.99] ${optCls}">
+                                    <span class="text-xs font-bold uppercase w-4 mt-0.5 shrink-0 ${letterCls}">${k}.</span>
+                                    <span class="text-sm leading-snug">${q.options[k]}</span>
+                                    ${statusText}
+                                </button>
+                            `;
+                        }).join("")}
+
+                        <div class="pt-2 flex items-center justify-between gap-3">
+                            <span class="text-xs ${checkedObj ? (checkedObj.isCorrect ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold') : 'text-slate-400'}">
+                                ${checkedObj ? (checkedObj.isCorrect ? 'Jawaban bener!' : 'Durung trep, deleng tutor ing ngisor.') : 'Pilih siji wangsulan.'}
+                            </span>
+                            <button onclick="checkPgAnswer(${q.id})"
+                                class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition active:scale-95">
+                                Periksa
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === "ISIAN") {
+                const currentVal = checkedObj ? checkedObj.value : "";
+                const padHtml = Array.isArray(q.aksaraPad) ? `
+                    <div class="flex items-center flex-wrap gap-1.5 pt-1">
+                        <span class="text-[11px] text-slate-400 mr-1">Tombol bantu:</span>
+                        ${q.aksaraPad.map(ch => `
+                            <button type="button" onclick="appendAksara(${q.id}, '${ch}')"
+                                class="aksara-jawa px-2.5 py-0.5 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-base text-slate-800 transition active:scale-95">
+                                ${ch}
+                            </button>
+                        `).join("")}
+                        <button type="button" onclick="clearIsian(${q.id})"
+                            class="px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                            Hapus
+                        </button>
+                    </div>
+                ` : "";
+
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2">
+                        <div class="flex gap-2">
+                            <input type="text" id="isian-input-${q.id}" value="${escapeHtml(currentVal)}"
+                                placeholder="Ketik wangsulanmu... (${q.formatHint || ''})"
+                                onkeydown="if(event.key==='Enter') checkIsianAnswer(${q.id})"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm ${q.aksaraPad ? 'aksara-jawa text-lg' : ''} focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                            <button onclick="checkIsianAnswer(${q.id})"
+                                class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition active:scale-95 shrink-0">
+                                Periksa
+                            </button>
+                        </div>
+                        ${padHtml}
+                        ${checkedObj ? `
+                            <p class="text-xs font-semibold ${checkedObj.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${checkedObj.isCorrect ? 'Wangsulan bener!' : 'Durung trep, deleng tutor ing ngisor.'}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            } else {
+                const currentVal = checkedObj ? checkedObj.value : "";
+                answerInputHtml = `
+                    <div class="mt-5 space-y-2.5">
+                        <textarea id="uraian-input-${q.id}" rows="3"
+                            placeholder="Tulis wangsulanmu... (${q.formatHint || ''})"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">${escapeHtml(currentVal)}</textarea>
+                        <div class="flex justify-end">
+                            <button onclick="saveAndRevealUraian(${q.id})"
+                                class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition active:scale-95">
+                                Cocokkan Jawaban
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Bagian Langkah Tutor Bertahap
+            let tutorialBody = "";
+            if (revealedCount === 0) {
+                tutorialBody = `
+                    <p class="text-xs text-slate-400">
+                        Klik <strong>Langkah 1</strong> untuk petunjuk bertahap, atau <strong>Lihat Semua</strong>.
+                    </p>
+                `;
+            } else {
+                const visibleSteps = q.tutorSteps.slice(0, revealedCount);
+                tutorialBody = `
+                    <div class="space-y-2.5 fade-in">
+                        <ol class="space-y-2">
+                            ${visibleSteps.map((step, idx) => `
+                                <li class="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
+                                    <span class="text-xs font-bold text-amber-700 mt-0.5 shrink-0">${idx + 1}.</span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join("")}
+                        </ol>
+
+                        ${allRevealed ? `
+                            <div class="pt-3 mt-3 border-t border-slate-100 fade-in">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 mb-1">
+                                    ${q.type === "URAIAN" ? "Contoh Jawaban" : "Kunci Jawaban"}
+                                </div>
+                                ${q.type === "PG" ? `
+                                    <div class="text-sm font-bold text-slate-900">${q.answer.toUpperCase()}. ${q.options[q.answer]}</div>
+                                ` : q.type === "ISIAN" ? `
+                                    <div class="text-sm font-bold text-slate-900 ${q.aksaraPad ? 'aksara-jawa text-lg' : ''}">${q.answerDisplay}</div>
+                                ` : `
+                                    <div class="text-sm text-slate-800 whitespace-pre-line leading-relaxed ${q.id === 40 ? 'aksara-jawa' : ''}">${q.sampleAnswer}</div>
+                                    <ul class="mt-2.5 space-y-1">
+                                        ${q.checklist.map(c => `<li class="text-xs text-slate-500 flex items-start gap-1.5"><span class="text-emerald-600">✓</span><span>${c}</span></li>`).join("")}
+                                    </ul>
+                                `}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Susun Kartu Minimalis
+            container.innerHTML = `
+                <div class="fade-in">
+                    <!-- META SOAL SINGKAT -->
+                    <div class="px-5 sm:px-7 pt-5 pb-4 flex items-center justify-between gap-2">
+                        <div class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+                            <span class="font-bold text-slate-900">No. ${q.id}</span>
+                            <span>·</span>
+                            <span>${getTypeShortLabel(q.type)}</span>
+                            <span>·</span>
+                            <span class="text-slate-400">${q.materi} (${q.level})</span>
+                        </div>
+                        <button onclick="toggleMastered(${q.id})"
+                            class="text-xs font-semibold transition shrink-0 ${isMastered ? 'text-emerald-600' : 'text-slate-400 hover:text-slate-700'}">
+                            ${isMastered ? '✓ Paham' : '○ Tandai Paham'}
+                        </button>
+                    </div>
+
+                    <!-- 1. BEDAH KISI-KISI -->
+                    <div class="px-5 sm:px-7 pb-5">
+                        <div class="border-l-2 border-amber-500 pl-3.5 space-y-1">
+                            <p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-700">Kisi-kisi:</strong> ${q.indikator}</p>
+                            <p class="text-xs text-amber-800 leading-relaxed"><strong>Strategi:</strong> ${q.strategi}</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. CONTOH SOAL & COBA JAWAB -->
+                    <div class="px-5 sm:px-7 py-5 border-t border-slate-100">
+                        ${stimulusBlock}
+                        <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">${q.question}</p>
+                        ${answerInputHtml}
+                    </div>
+
+                    <!-- 3. TUTOR CARA MENGERJAKAN -->
+                    <div class="px-5 sm:px-7 py-5 border-t border-slate-100 bg-slate-50/40 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-700">Tutor Cara Mengerjakan</span>
+                            <div class="flex items-center gap-2">
+                                ${!allRevealed ? `
+                                    <button onclick="openNextStep(${q.id})"
+                                        class="px-2.5 py-1 rounded-lg border border-amber-200 bg-white hover:bg-amber-50 text-amber-800 text-xs font-semibold transition active:scale-95">
+                                        Langkah ${revealedCount + 1}
+                                    </button>
+                                ` : ''}
+                                <button onclick="toggleAllSteps(${q.id})"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-semibold transition active:scale-95 ${allRevealed ? 'text-slate-500 hover:text-slate-800' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
+                                    ${allRevealed ? 'Tutup' : 'Lihat Semua'}
+                                </button>
+                            </div>
+                        </div>
+                        ${tutorialBody}
+                    </div>
+
+                    <!-- NAVIGASI BAWAH: PREV & NEXT -->
+                    <div class="px-5 sm:px-7 py-4 border-t border-slate-100 flex items-center justify-between gap-3 bg-white">
+                        <button onclick="${prevQ ? `selectQuestion(${prevQ.id})` : ''}"
+                            ${!prevQ ? 'disabled' : ''}
+                            class="text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ${prevQ ? 'text-slate-600 hover:bg-slate-100 active:scale-95' : 'text-slate-300 cursor-not-allowed'}">
+                            ← Sebelumnya
+                        </button>
+
+                        <span class="text-xs text-slate-400 font-medium">${currentIndex + 1} / ${filtered.length}</span>
+
+                        <button onclick="${nextQ ? `selectQuestion(${nextQ.id})` : ''}"
+                            ${!nextQ ? 'disabled' : ''}
+                            class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition ${nextQ ? 'bg-slate-900 hover:bg-slate-800 text-white active:scale-95' : 'bg-slate-100 text-slate-300 cursor-not-allowed'}">
+                            ${nextQ ? 'Next →' : 'Selesai'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 5. HANDLER INTERAKSI PENGGUNA
+        // =========================================================================
+        window.selectQuestion = function(id) {
+            appState.activeId = Number(id);
+            renderApp();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.pickPgOption = function(id, key) {
+            appState.selectedPg[id] = key;
+            if (appState.checkedAnswers[id]) {
+                delete appState.checkedAnswers[id];
+            }
+            renderApp();
+        };
+
+        window.checkPgAnswer = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const chosen = appState.selectedPg[id] || (appState.checkedAnswers[id] && appState.checkedAnswers[id].value);
+            if (!chosen) {
+                showToast("Pilih huruf a, b, c, utawa d dhisik ya!", "✍️");
+                return;
+            }
+            const isCorrect = chosen === q.answer;
+            appState.checkedAnswers[id] = { value: chosen, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Nomor ${id} Bener! Apik tenan!` : `Nomor ${id} durung trep, ayo bukak Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.appendAksara = function(id, ch) {
+            const input = document.getElementById(`isian-input-${id}`);
+            if (!input) return;
+            input.value += ch;
+            input.focus();
+        };
+
+        window.clearIsian = function(id) {
+            const input = document.getElementById(`isian-input-${id}`);
+            if (!input) return;
+            input.value = "";
+            input.focus();
+        };
+
+        window.checkIsianAnswer = function(id) {
+            const input = document.getElementById(`isian-input-${id}`);
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) {
+                showToast("Ketik wangsulanmu dhisik ya!", "✍️");
+                return;
+            }
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const isCorrect = isIsianCorrect(q, val);
+            appState.checkedAnswers[id] = { value: val, isCorrect };
+            saveState();
+            renderApp();
+            showToast(isCorrect ? `Isian Nomor ${id} Bener!` : `Durung trep, ayo bukak Langkah 1!`, isCorrect ? "🎉" : "💡");
+        };
+
+        window.saveAndRevealUraian = function(id) {
+            const textarea = document.getElementById(`uraian-input-${id}`);
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const val = textarea ? textarea.value.trim() : "";
+            appState.checkedAnswers[id] = { value: val, isCorrect: true };
+            appState.revealedSteps[id] = q.tutorSteps.length;
+            saveState();
+            renderApp();
+            showToast("Wangsulan disimpen! Cocokna karo tuladha jawaban ing ngisor.", "📋");
+        };
+
+        window.openNextStep = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            if (curr < q.tutorSteps.length) {
+                appState.revealedSteps[id] = curr + 1;
+                renderApp();
+            }
+        };
+
+        window.toggleAllSteps = function(id) {
+            const q = QUESTIONS_DATA.find(item => item.id === id);
+            const curr = appState.revealedSteps[id] || 0;
+            appState.revealedSteps[id] = curr >= q.tutorSteps.length ? 0 : q.tutorSteps.length;
+            renderApp();
+        };
+
+        window.toggleMastered = function(id) {
+            const idx = appState.mastered.indexOf(id);
+            if (idx === -1) {
+                appState.mastered.push(id);
+                showToast(`Nomor ${id} ditandai wis paham!`, "✅");
+            } else {
+                appState.mastered.splice(idx, 1);
+            }
+            saveState();
+            renderApp();
+        };
+
+        // =========================================================================
+        // 6. UPDATE STYLE TOMBOL FILTER & INISIALISASI
+        // =========================================================================
+        function updateFilterStyles() {
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const active = btn.dataset.cat === appState.category;
+                btn.className = active
+                    ? "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-slate-900 text-white"
+                    : "cat-btn px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap text-slate-500 hover:text-slate-900 hover:bg-slate-200/60";
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadState();
+
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    appState.category = btn.dataset.cat;
+                    updateFilterStyles();
+                    renderApp();
+                });
+            });
+
+            const jumpSelect = document.getElementById("jump-select");
+            if (jumpSelect) {
+                jumpSelect.addEventListener("change", (e) => {
+                    selectQuestion(e.target.value);
+                });
+            }
+
+            const modal = document.getElementById("modal-ringkasan");
+            document.getElementById("btn-ringkasan").addEventListener("click", () => modal.classList.remove("hidden"));
+            document.getElementById("close-ringkasan").addEventListener("click", () => modal.classList.add("hidden"));
+            document.getElementById("close-ringkasan-btn").addEventListener("click", () => modal.classList.add("hidden"));
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+            // Navigasi Keyboard Panah Kiri / Kanan
+            document.addEventListener("keydown", (e) => {
+                const tag = document.activeElement && document.activeElement.tagName;
+                if (tag === "INPUT" || tag === "TEXTAREA") return;
+                const filtered = getFilteredQuestions();
+                const idx = filtered.findIndex(q => q.id === appState.activeId);
+                if (e.key === "ArrowRight" && idx < filtered.length - 1) {
+                    selectQuestion(filtered[idx + 1].id);
+                } else if (e.key === "ArrowLeft" && idx > 0) {
+                    selectQuestion(filtered[idx - 1].id);
+                }
+            });
+
+            updateFilterStyles();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
